@@ -2,6 +2,10 @@
 import { useState, useEffect, type ReactNode } from "react";
 import { Dialog } from "radix-ui";
 import {
+  Droplets,
+  Dumbbell,
+  Activity,
+  ListChecks,
   LayoutDashboard,
   Scale,
   Utensils,
@@ -21,10 +25,16 @@ import { Nutrition } from "@/components/food";
 import { Settings } from "@/components/settings";
 import { local, offset, pretty } from "@/lib/metrics";
 import { useStore } from "@/lib/store";
+import { Water, Running, Habits } from "@/components/activity";
+import { Training } from "@/components/training";
 const pages = [
   ["Dashboard", LayoutDashboard, Dashboard],
   ["Body", Scale, Body],
   ["Nutrition", Utensils, Nutrition],
+  ["Water", Droplets, Water],
+  ["Workouts", Dumbbell, Training],
+  ["Running", Activity, Running],
+  ["Habits", ListChecks, Habits],
   ["Settings", Settings2, Settings],
 ] as const;
 export default function Page() {

@@ -60,3 +60,6 @@ test("reject invalid sync input", () => {
       }),
     );
 });
+test('sums runs by Monday week and preserves dates',()=>{
+assert.deepEqual(group([{day:'2026-01-05',value:4},{day:'2026-01-04',value:3.2},{day:'2026-01-08',value:2.1}],'Weekly',true),[{day:'2025-12-29',value:3.2},{day:'2026-01-05',value:6.1}])
+})

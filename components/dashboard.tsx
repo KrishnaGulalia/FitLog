@@ -24,11 +24,17 @@ import {
 } from "@/lib/metrics";
 import { LogFood } from "./food";
 import { Weigh, WeightCard } from "./body";
+import { Drink, Steps, Run } from "./activity";
+import { Workout } from "./training";
 export function Quick() {
   const { open } = useLog();
   const actions = [
     ["Weight", Scale, <Weigh key="w" />],
     ["Food", Utensils, <LogFood key="f" />],
+    ["Water", Droplets, <Drink key="d" />],
+    ["Workout", Dumbbell, <Workout key="t" />],
+    ["Run", Activity, <Run key="r" />],
+    ["Steps", Footprints, <Steps key="s" />],
   ] as const;
   return (
     <div className="quick">
@@ -45,7 +51,7 @@ export function Quick() {
   );
 }
 export function Dashboard() {
-  const { d, p, day, go } = useLog(),
+  const { d, p, day, go, open } = useLog(),
     a = daily(d, day),
     days = week(d, day);
   const indicators = [
@@ -59,7 +65,7 @@ export function Dashboard() {
       "Nutrition",
     ],
     ["Protein", Beef, a.protein, p.protein, "g", "var(--purple)", "Nutrition"],
-    ["Water", Droplets, a.water, p.water, "ml", "var(--blue)", "Settings"],
+    ["Water", Droplets, a.water, p.water, "ml", "var(--blue)", "Water"],
     [
       "Steps",
       Footprints,
@@ -67,7 +73,7 @@ export function Dashboard() {
       p.steps,
       "steps",
       "var(--lime)",
-      "Settings",
+      "Habits",
     ],
   ] as const;
   return (
@@ -121,6 +127,17 @@ export function Dashboard() {
               <CalendarDays />
               {p.preference} · {a.done ? "Completed" : "Scheduled"}
             </div>
+            <button
+              className="primary mt-3"
+              onClick={() =>
+                a.plan?.kind === "Run"
+                  ? open("Log run", <Run />)
+                  : open("Log workout", <Workout />)
+              }
+            >
+              {a.plan?.kind === "Run" ? "Log run" : "Log workout"}
+              <ChevronRight />
+            </button>
           </section>
           <Card title="Training week">
             <div className="week">
