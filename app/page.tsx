@@ -6,6 +6,9 @@ import {
   Dumbbell,
   Activity,
   ListChecks,
+  LineChart,
+  Target,
+  Images,
   LayoutDashboard,
   Scale,
   Utensils,
@@ -27,6 +30,7 @@ import { local, offset, pretty } from "@/lib/metrics";
 import { useStore } from "@/lib/store";
 import { Water, Running, Habits } from "@/components/activity";
 import { Training } from "@/components/training";
+import { Analytics, Goals, Progress } from "@/components/insights";
 const pages = [
   ["Dashboard", LayoutDashboard, Dashboard],
   ["Body", Scale, Body],
@@ -35,6 +39,9 @@ const pages = [
   ["Workouts", Dumbbell, Training],
   ["Running", Activity, Running],
   ["Habits", ListChecks, Habits],
+  ["Analytics", LineChart, Analytics],
+  ["Progress", Images, Progress],
+  ["Goals", Target, Goals],
   ["Settings", Settings2, Settings],
 ] as const;
 export default function Page() {

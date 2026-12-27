@@ -1,3 +1,4 @@
+import { OverviewTrends } from "./insights";
 import {
   ArrowUpRight,
   Flame,
@@ -180,6 +181,7 @@ export function Dashboard() {
         }
       >
         <div className="grid2">
+          <OverviewTrends />
           <div>
             <p>Waist · cm</p>
             <Chart points={sizes(d, "waist")} />
