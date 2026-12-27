@@ -35,7 +35,7 @@ const nutrients = {
   protein: z.number().min(0).max(5000),
   carbs: z.number().min(0).max(5000),
   fat: z.number().min(0).max(5000),
-  fibre: z.number().min(0).max(5000),
+  fibre: z.number().min(0).max(5000).nullable(),
 };
 const food = { name, serving: name, ...nutrients, source: name };
 export const schemas = {

@@ -1,0 +1,192 @@
+[
+  {
+    "name": "Boiled egg",
+    "serving": "1 egg (50 g)",
+    "source": "USDA FDC 173424",
+    "fibre": 0.0,
+    "calories": 77.5,
+    "protein": 6.29,
+    "fat": 5.305,
+    "carbs": 0.56
+  },
+  {
+    "name": "Whole milk",
+    "serving": "100 g",
+    "source": "USDA FDC 171265",
+    "fat": 3.25,
+    "carbs": 4.8,
+    "calories": 61.0,
+    "fibre": 0.0,
+    "protein": 3.15
+  },
+  {
+    "name": "Curd (plain whole milk yogurt)",
+    "serving": "100 g",
+    "source": "USDA FDC 171284",
+    "calories": 61.0,
+    "protein": 3.47,
+    "fibre": 0.0,
+    "fat": 3.25,
+    "carbs": 4.66
+  },
+  {
+    "name": "Greek yogurt (plain whole milk)",
+    "serving": "100 g",
+    "source": "USDA FDC 171304",
+    "protein": 9.0,
+    "fibre": 0.0,
+    "fat": 5.0,
+    "carbs": 3.98,
+    "calories": 97.0
+  },
+  {
+    "name": "Oats (dry)",
+    "serving": "100 g",
+    "source": "USDA FDC 169705",
+    "fibre": 10.6,
+    "protein": 16.89,
+    "fat": 6.9,
+    "carbs": 66.27,
+    "calories": 389.0
+  },
+  {
+    "name": "Dal (plain cooked lentils)",
+    "serving": "100 g",
+    "source": "USDA FDC 172421",
+    "carbs": 20.13,
+    "calories": 116.0,
+    "protein": 9.02,
+    "fibre": 7.9,
+    "fat": 0.38
+  },
+  {
+    "name": "White rice (cooked)",
+    "serving": "100 g",
+    "source": "USDA FDC 168878",
+    "fibre": 0.4,
+    "protein": 2.69,
+    "fat": 0.28,
+    "carbs": 28.17,
+    "calories": 130.0
+  },
+  {
+    "name": "Roti (plain, commercial)",
+    "serving": "100 g",
+    "source": "USDA FDC 171844",
+    "fat": 7.45,
+    "carbs": 46.36,
+    "calories": 297.0,
+    "protein": 11.25,
+    "fibre": 4.9
+  },
+  {
+    "name": "Chana (cooked)",
+    "serving": "100 g",
+    "source": "USDA FDC 173757",
+    "fibre": 7.6,
+    "carbs": 27.42,
+    "calories": 164.0,
+    "fat": 2.59,
+    "protein": 8.86
+  },
+  {
+    "name": "Almonds",
+    "serving": "100 g",
+    "source": "USDA FDC 170567",
+    "protein": 21.15,
+    "fibre": 12.5,
+    "fat": 49.93,
+    "carbs": 21.55,
+    "calories": 579.0
+  },
+  {
+    "name": "Banana",
+    "serving": "100 g",
+    "source": "USDA FDC 173944",
+    "carbs": 22.84,
+    "calories": 89.0,
+    "fibre": 2.6,
+    "protein": 1.09,
+    "fat": 0.33
+  },
+  {
+    "name": "Apple",
+    "serving": "100 g",
+    "source": "USDA FDC 171688",
+    "carbs": 13.81,
+    "calories": 52.0,
+    "fat": 0.17,
+    "fibre": 2.4,
+    "protein": 0.26
+  },
+  {
+    "name": "Carrot",
+    "serving": "100 g",
+    "source": "USDA FDC 170393",
+    "protein": 0.93,
+    "fat": 0.24,
+    "carbs": 9.58,
+    "calories": 41.0,
+    "fibre": 2.8
+  },
+  {
+    "name": "Broccoli",
+    "serving": "100 g",
+    "source": "USDA FDC 170379",
+    "carbs": 6.64,
+    "calories": 34.0,
+    "fat": 0.37,
+    "protein": 2.82,
+    "fibre": 2.6
+  },
+  {
+    "name": "Spinach",
+    "serving": "100 g",
+    "source": "USDA FDC 168462",
+    "protein": 2.86,
+    "fibre": 2.2,
+    "fat": 0.39,
+    "carbs": 3.63,
+    "calories": 23.0
+  },
+  {
+    "name": "Boiled potato",
+    "serving": "100 g",
+    "source": "USDA FDC 170438",
+    "carbs": 20.13,
+    "calories": 87.0,
+    "fat": 0.1,
+    "protein": 1.87,
+    "fibre": 1.8
+  },
+  {
+    "name": "Whey protein powder",
+    "serving": "100 g",
+    "source": "USDA FDC 173180",
+    "protein": 78.13,
+    "fibre": 3.1,
+    "fat": 1.56,
+    "carbs": 6.25,
+    "calories": 352.0
+  },
+  {
+    "name": "Paneer (Amul Fresh)",
+    "serving": "100 g",
+    "calories": 312,
+    "protein": 20,
+    "carbs": 4,
+    "fat": 24,
+    "fibre": null,
+    "source": "BigBasket 40329265"
+  },
+  {
+    "name": "Soy chunks (Nutrela, dry)",
+    "serving": "100 g",
+    "calories": 354.14,
+    "protein": 53.19,
+    "carbs": 33.5,
+    "fat": 0.82,
+    "fibre": null,
+    "source": "BigBasket 257382"
+  }
+]
