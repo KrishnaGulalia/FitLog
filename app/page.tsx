@@ -69,10 +69,38 @@ export default function Page() {
     window.addEventListener("popstate", hash);
     return () => window.removeEventListener("popstate", hash);
   }, []);
+  useEffect(() => {
+    let today = local();
+    const roll = () => {
+      const now = local();
+      if (now !== today) {
+        const previous = today;
+        setDay((d) => (d === previous ? now : d));
+        today = now;
+      }
+    };
+    const timer = setInterval(roll, 15000);
+    document.addEventListener("visibilitychange", roll);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", roll);
+    };
+  }, []);
   useReminders(d?.notification_preferences);
   const p = d?.profiles[0];
   useEffect(() => {
-    document.documentElement.dataset.theme = p?.theme ?? "dark";
+    const media = matchMedia("(prefers-color-scheme: light)");
+    const update = () => {
+      document.documentElement.dataset.theme =
+        p?.theme === "system"
+          ? media.matches
+            ? "light"
+            : "dark"
+          : (p?.theme ?? "dark");
+    };
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
   }, [p?.theme]);
   if (loading)
     return (
@@ -165,8 +193,20 @@ export default function Page() {
             Quick log
           </button>
         </header>
-        {message && <p role="alert">{message}</p>}
-        <Current />
+        {message && (
+          <div className="between mb-4">
+            <p role="alert">{message}</p>
+            <button className="link" onClick={store.refresh}>
+              Retry
+            </button>
+          </div>
+        )}
+        {status.startsWith("Sync paused") && (
+          <button className="secondary mb-4" onClick={store.refresh}>
+            Retry sync
+          </button>
+        )}
+        <Current key={screen === "Settings" ? p.id : screen} />
       </main>
       <footer>
         {nav.slice(0, 2)}

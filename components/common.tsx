@@ -335,6 +335,7 @@ export function Form({
   onSave: (f: FormData) => Promise<void>;
   submit?: string;
 }) {
+  const [saved, confirmSave] = useState(false);
   const { close } = useLog(),
     [error, set] = useState(""),
     [busy, wait] = useState(false);
@@ -347,6 +348,8 @@ export function Form({
         set("");
         try {
           await onSave(new FormData(e.currentTarget));
+          confirmSave(true);
+          setTimeout(() => confirmSave(false), 2500);
           close();
         } catch (err) {
           set(
@@ -366,7 +369,7 @@ export function Form({
       {children}
       {error && <p role="alert">{error}</p>}
       <Button className="primary" disabled={busy}>
-        {busy ? "Saving…" : submit}
+        {busy ? "Saving…" : saved ? "Saved" : submit}
       </Button>
     </form>
   );

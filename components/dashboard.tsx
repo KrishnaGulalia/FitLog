@@ -153,13 +153,20 @@ export function Dashboard() {
             </div>
             <div className="between mt-4">
               <Stat
-                value={days.filter((x) => x.done).length + "/" + days.length}
+                value={
+                  days.filter((x) => x.day <= day && x.done).length +
+                  "/" +
+                  days.length
+                }
                 label="Sessions"
               />
               <Stat
                 label="Weekly run"
                 value={num(
-                  sum(days, (x) => x.km),
+                  sum(
+                    days.filter((x) => x.day <= day),
+                    (x) => x.km,
+                  ),
                   2,
                 )}
                 unit="km"
@@ -184,13 +191,17 @@ export function Dashboard() {
           <OverviewTrends />
           <div>
             <p>Waist · cm</p>
-            <Chart points={sizes(d, "waist")} />
+            <Chart points={sizes(d, "waist").filter((x) => x.day <= day)} />
           </div>
           <div>
             <p>Weekly average calories · logged days</p>
             <Chart
               points={group(
-                [...new Set(d.food_logs.map((x) => x.day))].map((s) => ({
+                [
+                  ...new Set(
+                    d.food_logs.filter((x) => x.day <= day).map((x) => x.day),
+                  ),
+                ].map((s) => ({
                   day: s,
                   value: daily(d, s).calories,
                 })),

@@ -53,7 +53,7 @@ export function useStore() {
         if (!navigator.onLine) throw Error("Offline");
         if (s?.queue.length) {
           // Authenticate before replay so an owner change can never redirect offline records.
-          const { account } = await request("data");
+          const { account } = await request("session");
           if (account !== s.account)
             throw new HttpError(
               403,
@@ -67,6 +67,18 @@ export function useStore() {
           }
         }
         const result = await request("data");
+        for (const table of result.more) {
+          const rows = result.data[table];
+          for (;;) {
+            const extra = await request(
+              "data?table=" + table + "&offset=" + rows.length,
+            );
+            if (extra.account !== result.account)
+              throw new HttpError(403, "Account changed.");
+            rows.push(...extra.data[table]);
+            if (!extra.more.length) break;
+          }
+        }
         const fresh: Snapshot = { ...result, queue: [], verified: Date.now() };
         await persist(fresh);
         active.current = fresh.account;
@@ -168,6 +180,13 @@ export function useStore() {
       await serial(async () => {
         if ((await load())?.queue.length)
           throw Error("Sync pending changes before signing out.");
+        const sub = await (
+          await navigator.serviceWorker?.getRegistration()
+        )?.pushManager?.getSubscription();
+        if (sub) {
+          await request("push", "DELETE", sub.toJSON());
+          await sub.unsubscribe();
+        }
         await request("session", "DELETE");
         await clear();
         active.current = null;

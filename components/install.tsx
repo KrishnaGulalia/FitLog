@@ -15,7 +15,7 @@ export function Install() {
       e.preventDefault();
       offer(e as Prompt);
     };
-    const reload = () => window.location.reload();
+
     window.addEventListener("beforeinstallprompt", capture);
     navigator.serviceWorker
       .register("/sw.js?v=" + process.env.NEXT_PUBLIC_BUILD, {
@@ -39,7 +39,6 @@ export function Install() {
     return () => {
       alive = false;
       window.removeEventListener("beforeinstallprompt", capture);
-      navigator.serviceWorker.removeEventListener("controllerchange", reload);
     };
   }, []);
   if (worker)

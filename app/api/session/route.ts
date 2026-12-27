@@ -42,3 +42,8 @@ export const PATCH = route(async (req) => {
     ? json({ error: "Choose a different password." }, 400)
     : json({ ok: true });
 });
+
+export const GET = route(async () => {
+  const { user } = await owner();
+  return json({ account: user.id });
+});

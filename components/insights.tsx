@@ -241,7 +241,10 @@ export function Goals() {
   const automatic: Partial<Record<Goal["kind"], number>> = {
     weight: w.pct,
     protein: percent(protein, p.protein),
-    training: percent(training.filter((x) => x.done).length, training.length),
+    training: percent(
+      training.filter((x) => x.day <= day && x.done).length,
+      training.length,
+    ),
   };
   if (initial && current && p.waist && initial > p.waist)
     automatic.waist = percent(initial - current, initial - p.waist);

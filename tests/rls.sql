@@ -9,6 +9,8 @@ begin
  assert public.apply_changes(batch,op);
  assert not public.apply_changes(batch,op);
  assert (select sum(ml)=500 from public.water_logs);
+ perform public.apply_changes(gen_random_uuid(),'[{"table":"daily_habits","row":{"id":"00000000-0000-4000-8000-000000000004","day":"2026-05-04","steps":3210}},{"table":"daily_habits","row":{"id":"00000000-0000-4000-8000-000000000005","day":"2026-05-04","sleep":8}}]');
+ assert (select count(*)=1 and max(steps)=3210 and max(sleep)=8 from public.daily_habits);
  insert into storage.objects values('progress',auth.uid()||'/photo');
  perform set_config('test.uid','00000000-0000-4000-8000-000000000002',true);
  assert (select count(*)=0 from public.water_logs);

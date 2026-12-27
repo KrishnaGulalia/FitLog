@@ -153,7 +153,11 @@ export function Body() {
         }
       >
         <Tabs items={dims} value={dim} onChange={select} />
-        <Chart points={sizes(d, dim)} unit="cm" color="var(--blue)" />
+        <Chart
+          points={sizes(d, dim).filter((x) => x.day <= day)}
+          unit="cm"
+          color="var(--blue)"
+        />
         {latest(d.body_measurements).map((x) => (
           <RowLine
             key={x.id}

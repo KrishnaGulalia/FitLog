@@ -12,3 +12,4 @@ playwright-report/
 supabase/.temp/
 supabase/.branches/
 fitlog-private.sql
+fitlog-setup-private.sql

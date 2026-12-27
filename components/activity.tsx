@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, Minus } from "lucide-react";
 import { uuid, put, runs, type Row, type Data } from "@/lib/model";
 import {
+  local,
   daily,
   week,
   latest,
@@ -200,7 +201,7 @@ export function Habits() {
               key={r.day}
               className={r.day === day ? "link" : ""}
               onClick={() => setDay(r.day)}
-              disabled={r.day > new Date().toLocaleDateString("sv-SE")}
+              disabled={r.day > local()}
             >
               {"MTWTFSS"[i]}
             </button>
