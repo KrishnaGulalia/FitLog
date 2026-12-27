@@ -1,4 +1,5 @@
 "use client";
+import { useReminders } from "@/components/preferences";
 import { useState, useEffect, type ReactNode } from "react";
 import { Dialog } from "radix-ui";
 import {
@@ -68,6 +69,7 @@ export default function Page() {
     window.addEventListener("popstate", hash);
     return () => window.removeEventListener("popstate", hash);
   }, []);
+  useReminders(d?.notification_preferences);
   const p = d?.profiles[0];
   useEffect(() => {
     document.documentElement.dataset.theme = p?.theme ?? "dark";

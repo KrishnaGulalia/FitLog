@@ -1,3 +1,4 @@
+import { Preferences } from "./preferences";
 import { useLog, Card, Form, Field, val, opt } from "./common";
 import { put } from "@/lib/model";
 export function Settings() {
@@ -122,6 +123,7 @@ export function Settings() {
           </div>
         </Form>
       </Card>
+      <Preferences />
     </div>
   );
 }

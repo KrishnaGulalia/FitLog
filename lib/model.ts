@@ -180,7 +180,14 @@ export const schemas = {
     kind: z.enum(reminders),
     enabled: z.boolean(),
     time: z.iso.time({ precision: -1 }),
-    zone: name,
+    zone: name.refine((x) => {
+      try {
+        new Intl.DateTimeFormat("en", { timeZone: x });
+        return true;
+      } catch {
+        return false;
+      }
+    }),
   }),
 };
 export type Table = keyof typeof schemas;
@@ -234,14 +241,27 @@ export const uuid = () => crypto.randomUUID();
 export type Database = {
   public: {
     Tables: {
+      push_devices: {
+        Row: import("./push").PushDevice & { id: string };
+        Insert: import("./push").PushDevice;
+        Update: Partial<import("./push").PushDevice>;
+        Relationships: [];
+      };
+    } & {
       [K in Table]: {
-        Row: Row<K> & {
-          user_id: string;
-          created_at: string;
-          updated_at: string;
-        };
+        Row: Row<K> &
+          (K extends "notification_preferences"
+            ? { last_sent: string | null }
+            : object) & {
+            user_id: string;
+            created_at: string;
+            updated_at: string;
+          };
         Insert: Row<K> & { user_id: string };
-        Update: Partial<Row<K>>;
+        Update: Partial<Row<K>> &
+          (K extends "notification_preferences"
+            ? { last_sent?: string | null }
+            : object);
         Relationships: [];
       };
     };
