@@ -1,0 +1,281 @@
+@import "tailwindcss";
+:root {
+  color-scheme: dark;
+  --bg: #0b0d0f;
+  --card: #15181b;
+  --soft: #1d2125;
+  --border: #292e32;
+  --fg: #f5f6f7;
+  --muted: #a2a8af;
+  --lime: #bbfa69;
+  --ink: #101705;
+  --blue: #6dc7ff;
+  --orange: #ffae6b;
+  --purple: #bcabff;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    14px/1.5 "Geist Variable",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+button,
+a,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button {
+  transition:
+    background 0.18s,
+    color 0.18s,
+    translate 0.15s;
+}
+button:active {
+  translate: 0 1px;
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+svg {
+  flex: none;
+  stroke-width: 1.8;
+}
+svg.lucide {
+  width: 18px;
+  height: 18px;
+}
+h1,
+h2,
+h3,
+strong {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+h1 {
+  font-size: 32px;
+  letter-spacing: -0.045em;
+}
+h2 {
+  font-size: 19px;
+}
+h3 {
+  font-size: 16px;
+}
+p,
+small {
+  color: var(--muted);
+}
+small {
+  font-size: 12px;
+}
+label {
+  display: grid;
+  gap: 7px;
+  font-weight: 500;
+  font-size: 13px;
+  min-width: 0;
+}
+input:not([type="checkbox"]),
+textarea,
+select,
+.field {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  width: 100%;
+  border-radius: 10px;
+  padding: 11px 12px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 400;
+  outline: none;
+  color: var(--fg);
+}
+input:not([type="checkbox"]):focus,
+textarea:focus,
+.field:focus-within {
+  border-color: var(--lime);
+}
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--lime);
+}
+.field {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  height: 51px;
+  padding-inline: 15px;
+}
+.field input:not([type="checkbox"]) {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.field button {
+  padding: 7px;
+}
+.primary {
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 10px;
+  height: 44px;
+  padding: 0 17px;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  display: inline-flex;
+}
+.primary:hover {
+  background: color-mix(in srgb, var(--lime), white 16%);
+}
+.brand {
+  font:
+    italic 700 32px/1 "Barlow Condensed",
+    sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: 0.01em;
+}
+.brand svg {
+  color: var(--lime);
+  width: 35px;
+}
+.login {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 55% 45%;
+}
+.scene {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    linear-gradient(
+      180deg,
+      #05070bb0,
+      transparent 33%,
+      transparent 58%,
+      #060808d9 95%
+    ),
+    url(/run.webp) 63% center/cover;
+  padding: clamp(30px, 4.8vw, 92px);
+}
+.motto {
+  font:
+    italic 700 clamp(66px, 7.6vw, 154px)/0.91 "Barlow Condensed",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+}
+.motto em {
+  color: var(--lime);
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font:
+    650 11px/1.5 "Geist Variable",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--lime);
+}
+.motto .kicker {
+  margin-bottom: 19px;
+  color: white;
+}
+.motto .kicker:before {
+  content: "";
+  height: 2px;
+  width: 34px;
+  background: var(--lime);
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.access {
+  display: grid;
+  align-items: center;
+  padding: 8%;
+}
+.access form {
+  margin: auto;
+  width: min(100%, 385px);
+  display: grid;
+  gap: 22px;
+}
+.access h1 {
+  font-size: 38px;
+  line-height: 1.12;
+}
+.access h1 + p {
+  margin: -12px 0 12px;
+  font-size: 15px;
+}
+.access small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.access small svg {
+  width: 15px;
+}
+.access .primary {
+  height: 50px;
+  margin-top: 4px;
+}
+[role="alert"] {
+  color: #ff917b;
+}
+@media (max-width: 760px) {
+  .login {
+    display: block;
+  }
+  .scene {
+    height: 30svh;
+    min-height: 175px;
+    background-position: 61% 53%;
+    padding: 25px;
+    background-image:
+      linear-gradient(#0005, transparent 55%, var(--bg)), url(/run.webp);
+  }
+  .motto {
+    display: none;
+  }
+  .access {
+    padding: 18px 24px 45px;
+  }
+  .access h1 {
+    font-size: 32px;
+  }
+  .access form {
+    gap: 18px;
+  }
+  .field input:not([type="checkbox"]),
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,14 @@
+.next/
+node_modules/
+.env*
+!.env.example
+.local/
+.vscode/
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/
+.DS_Store
+supabase/.temp/
+supabase/.branches/
+fitlog-private.sql
